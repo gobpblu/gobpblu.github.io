@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мои проекты и соцсети</title>
+  <meta name="description" content="Копеич — учёт финансов в Telegram, бот про заработок с ИИ и мои соцсети.">
+  <meta name="theme-color" content="#141518">
+  <meta property="og:title" content="Мои проекты и соцсети">
+  <meta property="og:description" content="Копеич — учёт финансов в Telegram, бот про заработок с ИИ и мои соцсети.">
+  <meta property="og:image" content="https://gobpblu.github.io/kopeich.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141518;
+      --surface: #1f2126;
+      --surface-2: #2a2d33;
+      --border: #2c2f35;
+      --text: #f3f1ec;
+      --text-2: #a4a7ae;
+      --accent: #f0995a;
+      --on-accent: #1b1108;
+      --accent-ink: #f5b07c;
+      --accent-soft: rgba(240, 153, 90, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(120% 60% at 50% -10%, rgba(240, 153, 90, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Onest", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(40px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+    }
+    header { text-align: center; margin-bottom: 28px; }
+    .avatar {
+      width: 112px; height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid rgba(240, 153, 90, 0.45);
+      display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .avatar img { width: 96px; height: 96px; display: block; }
+    h1 { font-size: 26px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .lead { margin: 0 auto; max-width: 320px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+
+    h2 {
+      font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-2); margin: 28px 4px 12px;
+    }
+    .list { display: grid; gap: 12px; }
+
+    .card {
+      display: flex; align-items: center; gap: 14px;
+      min-height: 76px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: inherit; text-decoration: none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .card:hover { border-color: rgba(240, 153, 90, 0.5); }
+    .card:active { transform: scale(0.98); }
+    .card:focus-visible, .social:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .card.main {
+      background: linear-gradient(135deg, rgba(240, 153, 90, 0.22), rgba(240, 153, 90, 0.08)), var(--surface);
+      border-color: rgba(240, 153, 90, 0.5);
+    }
+    .icon {
+      flex: none;
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--surface-2);
+      display: grid; place-items: center;
+      color: var(--accent-ink);
+    }
+    .icon img { width: 44px; height: 44px; }
+    .icon svg { width: 26px; height: 26px; }
+    .card.main .icon { background: var(--accent-soft); }
+    .body { flex: 1; min-width: 0; }
+    .title { display: block; font-size: 17px; font-weight: 600; line-height: 1.25; }
+    .desc { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--text-2); }
+    .arrow { flex: none; color: var(--text-2); width: 20px; height: 20px; }
+    .card.main .arrow { color: var(--accent); }
+
+    .cta {
+      display: inline-block; margin-top: 10px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--accent); color: var(--on-accent);
+      font-size: 14px; font-weight: 600;
+    }
+
+    .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .social {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      min-height: 88px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .social:hover { border-color: rgba(240, 153, 90, 0.5); }
+    .social:active { transform: scale(0.97); }
+    .social svg { width: 28px; height: 28px; color: var(--accent-ink); }
+
+    footer { margin-top: 36px; text-align: center; font-size: 13px; color: #6f737a; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="avatar"><img src="kopeich.png" alt="Робот Копеич машет рукой" width="96" height="96"></div>
+      <h1>Привет!</h1>
+      <p class="lead">Делаю полезных Telegram-ботов и рассказываю про деньги и ИИ. Все ссылки здесь.</p>
+    </header>
+
+    <h2>Проекты</h2>
+    <div class="list">
+      <a class="card main" href="https://t.me/finmigo_app_bot?start=site" target="_blank" rel="noopener">
+        <span class="icon"><img src="kopeich.png" alt=""></span>
+        <span class="body">
+          <span class="title">Копеич — учёт финансов</span>
+          <span class="desc">Пишите или говорите траты голосом в Telegram, Копеич сам всё разложит</span>
+          <span class="cta">Открыть бота</span>
+        </span>
+      </a>
+
+      <a class="card" href="https://t.me/Ai_content_inst_bot?start=p678714436" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.1a3 3 0 0 0 1.8 1.8l5.1 1.9-5.1 1.9a3 3 0 0 0-1.8 1.8L12 20.1l-1.9-5.1a3 3 0 0 0-1.8-1.8L3.2 11.3l5.1-1.9a3 3 0 0 0 1.8-1.8L12 2.5z"/><path d="M19 15.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z" opacity=".7"/></svg>
+        </span>
+        <span class="body">
+          <span class="title">Начни зарабатывать с помощью ИИ</span>
+          <span class="desc">Telegram-бот</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+
+    <h2>Соцсети</h2>
+    <div class="socials">
+      <a class="social" href="https://www.instagram.com/smislograf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a class="social" href="https://www.tiktok.com/@stoimostchasa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg>
+        TikTok
+      </a>
+      <a class="social" href="https://www.youtube.com/channel/UC8YNHTIklPotNz6umNn7Onw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+        YouTube
+      </a>
+    </div>
+
+    <footer>© 2026</footer>
+  </main>
+</body>
+</html>
