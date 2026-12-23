@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор подушки безопасности — Смыслограф</title>
+<meta name="description" content="Посчитай свою подушку безопасности за минуту: сколько нужно, сколько уже есть и когда накопишь.">
+<meta property="og:title" content="Калькулятор подушки безопасности">
+<meta property="og:description" content="Сколько нужно, сколько уже есть и когда накопишь — за минуту.">
+<meta name="theme-color" content="#141518">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141518; --card:#1f2126; --card2:#2a2d33; --line:#2c2f35;
+    --text:#f3f1ec; --muted:#a4a7ae; --orange:#f0995a; --orange2:#f5b07c;
+    --green:#4fb27a; --red:#d9604a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(240,153,90,.18),transparent 60%),var(--bg);color:var(--text);
+       font-family:"Onest",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:14px}
+  .back:hover{color:var(--orange2)}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+  .brand{font-size:12px;letter-spacing:.3em;color:var(--orange);font-weight:700;text-transform:uppercase}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:15px;line-height:1.45}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row label{flex:1;font-size:14px}
+  .money{position:relative;width:150px}
+  .money input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);
+       font-size:16px;padding:10px 28px 10px 12px;text-align:right;outline:none}
+  .money input:focus{border-color:var(--orange)}
+  .money span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--orange)}
+  .total b{font-size:20px;color:var(--orange2)}
+  .seg{display:flex;gap:8px;margin-top:6px}
+  .seg button{flex:1;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+       font-size:15px;font-weight:700;cursor:pointer}
+  .seg button small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px}
+  .seg button.on{background:var(--orange);border-color:var(--orange);color:#1b1108}
+  .seg button.on small{color:#3a2412}
+  .result{background:linear-gradient(135deg,rgba(240,153,90,.22),rgba(240,153,90,.08)),var(--card);border-color:rgba(240,153,90,.5)}
+  .big{font-size:34px;font-weight:800;color:var(--orange2);margin:4px 0}
+  .bar{height:14px;background:var(--card2);border-radius:10px;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));border-radius:10px;transition:width .4s}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat{background:var(--card2);border-radius:12px;padding:12px}
+  .stat div{color:var(--muted);font-size:12px}
+  .stat b{font-size:18px}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--card2)}
+  .rules li{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.4}
+  .rules b{color:var(--text)}
+  .cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin-top:10px}
+  .cta .p{background:var(--orange);color:#1b1108}
+  .cta .s{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .foot{color:#7d6f62;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
+  .reset{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Все ссылки</a>
+  <div class="brand">Смыслограф</div>
+  <h1>Калькулятор подушки безопасности</h1>
+  <p class="lead">Впиши обязательные расходы в месяц — то, без чего не прожить. Считаем от расходов, а не от доходов.</p>
+
+  <div class="card">
+    <h2>1. Расходы в месяц</h2>
+    <p class="hint">Примерно — уже хорошо. Пустые строки можно пропустить.</p>
+    <div id="rows"></div>
+    <div class="total"><span>Итого в месяц</span><b id="sum">0 ₽</b></div>
+  </div>
+
+  <div class="card">
+    <h2>2. На сколько месяцев</h2>
+    <p class="hint">6 месяцев — если доход нестабильный, ты фрилансер или семья на тебе одном.</p>
+    <div class="seg" id="seg">
+      <button data-m="1">1 мес<small>первая цель</small></button>
+      <button data-m="3" class="on">3 мес<small>минимум</small></button>
+      <button data-m="6">6 мес<small>надёжно</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Что уже есть</h2>
+    <div class="row"><label for="have">Уже отложено</label><div class="money"><input id="have" inputmode="numeric" placeholder="0"><span>₽</span></div></div>
+    <div class="row"><label for="save">Откладываю в месяц</label><div class="money"><input id="save" inputmode="numeric" placeholder="0"><span>₽</span></div></div>
+  </div>
+
+  <div class="card result">
+    <h2>Твоя подушка</h2>
+    <div class="big" id="target">0 ₽</div>
+    <div class="hint" id="targetNote">впиши расходы выше</div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="hint" id="pct">0% собрано</div>
+    <div class="stats">
+      <div class="stat"><div>Сейчас хватит на</div><b id="covers">0 мес</b></div>
+      <div class="stat"><div>Осталось собрать</div><b id="left">0 ₽</b></div>
+      <div class="stat"><div>Накопишь через</div><b id="eta">—</b></div>
+      <div class="stat"><div>Примерно к</div><b id="date">—</b></div>
+    </div>
+    <div class="verdict" id="verdict">Заполни расходы — и увидишь результат.</div>
+    <button class="reset" id="reset">Очистить всё</button>
+  </div>
+
+  <div class="card">
+    <h2>Где хранить подушку</h2>
+    <ul class="rules">
+      <li><b>Отдельно от карты, с которой платишь.</b> Иначе уйдёт на мелочи.</li>
+      <li><b>С быстрым доступом:</b> накопительный счёт или вклад, который можно снять без потери процентов.</li>
+      <li><b>Без риска:</b> не в акциях и не в крипте. Подушка нужна, чтобы спасать, а не зарабатывать.</li>
+      <li><b>Тратить — только на непредвиденное.</b> Потратил — восстанавливай.</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="p" href="https://t.me/smislograf_channel" data-goatcounter-click="podushka-channel" target="_blank" rel="noopener">Разборы про деньги каждый день — в канале</a>
+    <a class="s" href="https://t.me/finmigo_app_bot?start=podushka" data-goatcounter-click="podushka-kopeich" target="_blank" rel="noopener">Копеич — учёт расходов голосом в Telegram</a>
+  </div>
+
+  <p class="foot">Расчёт примерный и носит информационный характер, это не финансовая консультация.<br>Данные никуда не отправляются — они остаются только в твоём браузере.</p>
+</div>
+
+<script>
+(function () {
+  var ITEMS = [
+    ['home', 'Жильё и коммуналка'],
+    ['food', 'Еда и бытовое'],
+    ['road', 'Дорога'],
+    ['loans', 'Платежи по кредитам'],
+    ['phone', 'Связь и интернет'],
+    ['health', 'Лекарства и здоровье'],
+    ['family', 'Дети и помощь родным'],
+    ['other', 'Другое обязательное']
+  ];
+  var KEY = 'smysl_podushka_v1';
+  var state = { months: 3, v: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) state = saved; } catch (e) {}
+  if (!state.v) state.v = {};
+
+  var rows = document.getElementById('rows');
+  ITEMS.forEach(function (it) {
+    var r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = '<label for="f_' + it[0] + '">' + it[1] + '</label><div class="money"><input id="f_' + it[0] +
+      '" data-k="' + it[0] + '" inputmode="numeric" placeholder="0"><span>₽</span></div>';
+    rows.appendChild(r);
+  });
+
+  function num(s) { var n = parseInt(String(s || '').replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }
+  function fmt(n) { return Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽'; }
+  function fmtIn(n) { return n ? n.toLocaleString('ru-RU') : ''; }
+  function plural(n, a, b, c) { var m = n % 10, h = n % 100; if (m === 1 && h !== 11) return a; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return b; return c; }
+  function months(n) { return n + ' ' + plural(n, 'месяц', 'месяца', 'месяцев'); }
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input'));
+  inputs.forEach(function (inp) {
+    var k = inp.dataset.k || inp.id;
+    if (state.v[k]) inp.value = fmtIn(state.v[k]);
+    inp.addEventListener('input', function () {
+      var n = num(inp.value);
+      state.v[k] = n;
+      inp.value = fmtIn(n);
+      calc();
+    });
+  });
+
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('#seg button'));
+  function paintSeg() { segBtns.forEach(function (b) { b.classList.toggle('on', +b.dataset.m === state.months); }); }
+  segBtns.forEach(function (b) { b.addEventListener('click', function () { state.months = +b.dataset.m; paintSeg(); calc(); }); });
+  paintSeg();
+
+  document.getElementById('reset').addEventListener('click', function () {
+    state = { months: 3, v: {} };
+    inputs.forEach(function (i) { i.value = ''; });
+    paintSeg(); calc();
+  });
+
+  function $(id) { return document.getElementById(id); }
+
+  function calc() {
+    var sum = 0;
+    ITEMS.forEach(function (it) { sum += state.v[it[0]] || 0; });
+    var have = state.v.have || 0, save = state.v.save || 0;
+    var target = sum * state.months;
+    $('sum').textContent = fmt(sum);
+    $('target').textContent = fmt(target);
+    $('targetNote').textContent = sum ? fmt(sum) + ' × ' + months(state.months) : 'впиши расходы выше';
+    var pct = target ? Math.min(100, have / target * 100) : 0;
+    $('fill').style.width = pct + '%';
+    $('pct').textContent = Math.floor(pct) + '% собрано';
+    var cov = sum ? have / sum : 0;
+    $('covers').textContent = sum ? (cov >= 10 ? Math.floor(cov) : (Math.floor(cov * 10) / 10).toString().replace('.', ',')) + ' мес' : '0 мес';
+    var left = Math.max(0, target - have);
+    $('left').textContent = fmt(left);
+    var v = $('verdict');
+    if (!sum) { $('eta').textContent = '—'; $('date').textContent = '—'; v.textContent = 'Заполни расходы — и увидишь результат.'; }
+    else if (left === 0) { $('eta').textContent = 'уже!'; $('date').textContent = 'сейчас'; v.textContent = '🎉 Подушка на ' + months(state.months) + ' уже собрана. Держи её отдельно и не трогай без причины.'; }
+    else if (!save) { $('eta').textContent = '—'; $('date').textContent = '—'; v.textContent = 'Впиши, сколько откладываешь в месяц, — посчитаю, когда накопишь. Совет: настрой автоперевод в день зарплаты.'; }
+    else {
+      var m = Math.ceil(left / save);
+      $('eta').textContent = months(m);
+      var d = new Date(); d.setMonth(d.getMonth() + m);
+      $('date').textContent = d.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+      if (cov < 1) v.textContent = 'Начни с первой цели — один месяц расходов: ' + fmt(sum) + '. Это уже защита от большинства неприятностей.';
+      else if (m > 36) v.textContent = 'Больше трёх лет — долго. Попробуй увеличить ежемесячную сумму или начни с подушки на 1 месяц.';
+      else v.textContent = 'Хороший план. Откладывай ' + fmt(save) + ' каждый месяц автоматически — и через ' + months(m) + ' подушка будет готова.';
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  calc();
+})();
+</script>
+<script data-goatcounter="https://gobpo2002.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
