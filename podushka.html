@@ -60,6 +60,30 @@
   .cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin-top:10px}
   .cta .p{background:var(--orange);color:#1b1108}
   .cta .s{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .pdf{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:none;background:var(--orange);color:#1b1108;
+       font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pdf:disabled{opacity:.45;cursor:default}
+  .pdfnote{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.4;display:none}
+  #report{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1f2a44;font-family:"Onest",Arial,sans-serif;padding:44px 48px}
+  #report .rh{background:#1f2a44;color:#fff;margin:-44px -48px 26px;padding:30px 48px}
+  #report .rb{font-size:12px;letter-spacing:.3em;color:#f0995a;font-weight:700}
+  #report h3{font-size:30px;margin:8px 0 4px}
+  #report .rd{color:#c9d1e3;font-size:14px}
+  #report table{width:100%;border-collapse:collapse;font-size:15px}
+  #report td{padding:9px 4px;border-bottom:1px solid #e6dfd3}
+  #report td.n{text-align:right;font-weight:600;white-space:nowrap}
+  #report .tt td{border-top:2px solid #f0995a;border-bottom:none;font-weight:800;font-size:17px}
+  #report .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  #report .box{background:#f6f1e8;border-radius:12px;padding:14px 16px}
+  #report .box div{font-size:12px;color:#6a635a}
+  #report .box b{font-size:22px}
+  #report .hl{background:#fff1e4;border:2px solid #f0995a}
+  #report .hl b{color:#c8611d;font-size:28px}
+  #report .bar{height:14px;background:#ece5da;border-radius:8px;overflow:hidden;margin:18px 0 4px}
+  #report .bar i{display:block;height:100%;background:linear-gradient(90deg,#f0995a,#3c965a)}
+  #report .vd{margin-top:18px;background:#f6f1e8;border-left:4px solid #f0995a;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.45}
+  #report ul{padding-left:18px;margin:18px 0 0;font-size:13px;line-height:1.5;color:#3a3a3a}
+  #report .rf{margin-top:22px;font-size:11px;color:#8a8278;display:flex;justify-content:space-between}
   .foot{color:#7d6f62;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
   .reset{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;margin-top:8px}
 </style>
@@ -107,6 +131,8 @@
       <div class="stat"><div>Примерно к</div><b id="date">—</b></div>
     </div>
     <div class="verdict" id="verdict">Заполни расходы — и увидишь результат.</div>
+    <button class="pdf" id="pdf" disabled>Скачать результат в PDF</button>
+    <div class="pdfnote" id="pdfnote"></div>
     <button class="reset" id="reset">Очистить всё</button>
   </div>
 
@@ -128,6 +154,7 @@
   <p class="foot">Расчёт примерный и носит информационный характер, это не финансовая консультация.<br>Данные никуда не отправляются — они остаются только в твоём браузере.</p>
 </div>
 
+<div id="report" aria-hidden="true"></div>
 <script>
 (function () {
   var ITEMS = [
@@ -213,9 +240,65 @@
       else if (m > 36) v.textContent = 'Больше трёх лет — долго. Попробуй увеличить ежемесячную сумму или начни с подушки на 1 месяц.';
       else v.textContent = 'Хороший план. Откладывай ' + fmt(save) + ' каждый месяц автоматически — и через ' + months(m) + ' подушка будет готова.';
     }
+    $('pdf').disabled = !sum;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   calc();
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  function buildReport() {
+    var rowsHtml = '', sum = 0;
+    ITEMS.forEach(function (it) {
+      var v = state.v[it[0]] || 0; sum += v;
+      if (v) rowsHtml += '<tr><td>' + esc(it[1]) + '</td><td class="n">' + fmt(v) + '</td></tr>';
+    });
+    var today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    var pct = parseFloat($('fill').style.width) || 0;
+    $('report').innerHTML =
+      '<div class="rh"><div class="rb">СМЫСЛОГРАФ · ПОДУШКА</div><h3>Моя подушка безопасности</h3><div class="rd">Расчёт от ' + today + '</div></div>' +
+      '<table>' + rowsHtml + '<tr class="tt"><td>Обязательные расходы в месяц</td><td class="n">' + fmt(sum) + '</td></tr></table>' +
+      '<div class="grid">' +
+      '<div class="box hl"><div>Цель: подушка на ' + esc(months(state.months)) + '</div><b>' + esc($('target').textContent) + '</b></div>' +
+      '<div class="box"><div>Уже отложено</div><b>' + fmt(state.v.have || 0) + '</b></div>' +
+      '<div class="box"><div>Сейчас хватит на</div><b>' + esc($('covers').textContent) + '</b></div>' +
+      '<div class="box"><div>Осталось собрать</div><b>' + esc($('left').textContent) + '</b></div>' +
+      '<div class="box"><div>Откладываю в месяц</div><b>' + fmt(state.v.save || 0) + '</b></div>' +
+      '<div class="box"><div>Накоплю через / к</div><b>' + esc($('eta').textContent) + (($('date').textContent !== '—') ? ' · ' + esc($('date').textContent) : '') + '</b></div>' +
+      '</div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div><div style="font-size:12px;color:#6a635a">' + esc($('pct').textContent) + '</div>' +
+      '<div class="vd">' + esc($('verdict').textContent) + '</div>' +
+      '<ul><li><b>Отдельно от карты</b>, с которой платишь.</li><li><b>Быстрый доступ:</b> накопительный счёт или вклад без потери процентов при снятии.</li>' +
+      '<li><b>Без риска:</b> не в акциях и не в крипте.</li><li><b>Тратить только на непредвиденное.</b> Потратил — восстанавливай.</li></ul>' +
+      '<div class="rf"><span>Расчёт примерный, не является финансовой консультацией.</span><span>t.me/smislograf_channel</span></div>';
+  }
+  $('pdf').addEventListener('click', function () {
+    var btn = $('pdf'), note = $('pdfnote');
+    btn.disabled = true; btn.textContent = 'Готовлю PDF…'; note.style.display = 'none';
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'podushka-pdf', title: 'Скачал PDF', event: true }); } catch (e) {}
+    var base = 'https://cdnjs.cloudflare.com/ajax/libs/';
+    var ready = (window.html2canvas && window.jspdf) ? Promise.resolve() :
+      Promise.all([loadScript(base + 'html2canvas/1.4.1/html2canvas.min.js'), loadScript(base + 'jspdf/2.5.1/jspdf.umd.min.js')]);
+    ready.then(function () {
+      buildReport();
+      return window.html2canvas($('report'), { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    }).then(function (canvas) {
+      var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      var w = 210, h = canvas.height * w / canvas.width;
+      if (h > 297) { w = 297 * canvas.width / canvas.height; h = 297; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, 0, w, h);
+      pdf.save('podushka-bezopasnosti.pdf');
+      note.textContent = 'Если файл не скачался — открой страницу в обычном браузере (в Instagram и Telegram: ⋯ → «Открыть в браузере»).';
+      note.style.display = 'block';
+    }).catch(function () {
+      note.textContent = 'Не получилось создать PDF. Открой страницу в обычном браузере и попробуй ещё раз.';
+      note.style.display = 'block';
+    }).then(function () { btn.disabled = false; btn.textContent = 'Скачать результат в PDF'; });
+  });
 })();
 </script>
 <script data-goatcounter="https://gobpo2002.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
