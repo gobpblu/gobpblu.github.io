@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор 70/20/10 — Смыслограф</title>
+<meta name="description" content="Раздели зарплату по правилу 70/20/10: сколько на жизнь, сколько на долги и сколько себе.">
+<meta property="og:title" content="Калькулятор 70/20/10">
+<meta property="og:description" content="Раздели зарплату: жизнь, долги и себе — за минуту.">
+<meta name="theme-color" content="#141518">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141518; --card:#1f2126; --card2:#2a2d33; --line:#2c2f35;
+    --text:#f3f1ec; --muted:#a4a7ae; --orange:#f0995a; --orange2:#f5b07c;
+    --green:#4fb27a; --red:#d9604a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(240,153,90,.18),transparent 60%),var(--bg);color:var(--text);
+       font-family:"Onest",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:14px}
+  .back:hover{color:var(--orange2)}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+  .brand{font-size:12px;letter-spacing:.3em;color:var(--orange);font-weight:700;text-transform:uppercase}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:15px;line-height:1.45}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row label{flex:1;font-size:14px}
+  .money{position:relative;width:150px}
+  .money input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);
+       font-size:16px;padding:10px 28px 10px 12px;text-align:right;outline:none}
+  .money input:focus{border-color:var(--orange)}
+  .money span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--orange)}
+  .total b{font-size:20px;color:var(--orange2)}
+  .seg{display:flex;gap:8px;margin-top:6px}
+  .seg button{flex:1;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+       font-size:15px;font-weight:700;cursor:pointer}
+  .seg button small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px}
+  .seg button.on{background:var(--orange);border-color:var(--orange);color:#1b1108}
+  .seg button.on small{color:#3a2412}
+  .result{background:linear-gradient(135deg,rgba(240,153,90,.22),rgba(240,153,90,.08)),var(--card);border-color:rgba(240,153,90,.5)}
+  .big{font-size:34px;font-weight:800;color:var(--orange2);margin:4px 0}
+  .bar{height:14px;background:var(--card2);border-radius:10px;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));border-radius:10px;transition:width .4s}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat{background:var(--card2);border-radius:12px;padding:12px}
+  .stat div{color:var(--muted);font-size:12px}
+  .stat b{font-size:18px}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--card2)}
+  .rules li{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.4}
+  .rules b{color:var(--text)}
+  .cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin-top:10px}
+  .cta .p{background:var(--orange);color:#1b1108}
+  .cta .s{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .pdf{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:none;background:var(--orange);color:#1b1108;
+       font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pdf:disabled{opacity:.45;cursor:default}
+  .pdfnote{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.4;display:none}
+  #report{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1f2a44;font-family:"Onest",Arial,sans-serif;padding:44px 48px}
+  #report .rh{background:#1f2a44;color:#fff;margin:-44px -48px 26px;padding:30px 48px}
+  #report .rb{font-size:12px;letter-spacing:.3em;color:#f0995a;font-weight:700}
+  #report h3{font-size:30px;margin:8px 0 4px}
+  #report .rd{color:#c9d1e3;font-size:14px}
+  #report table{width:100%;border-collapse:collapse;font-size:15px}
+  #report td{padding:9px 4px;border-bottom:1px solid #e6dfd3}
+  #report td.n{text-align:right;font-weight:600;white-space:nowrap}
+  #report .tt td{border-top:2px solid #f0995a;border-bottom:none;font-weight:800;font-size:17px}
+  #report .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  #report .box{background:#f6f1e8;border-radius:12px;padding:14px 16px}
+  #report .box div{font-size:12px;color:#6a635a}
+  #report .box b{font-size:22px}
+  #report .hl{background:#fff1e4;border:2px solid #f0995a}
+  #report .hl b{color:#c8611d;font-size:28px}
+  #report .bar{height:14px;background:#ece5da;border-radius:8px;overflow:hidden;margin:18px 0 4px}
+  #report .bar i{display:block;height:100%;background:linear-gradient(90deg,#f0995a,#3c965a)}
+  #report .vd{margin-top:18px;background:#f6f1e8;border-left:4px solid #f0995a;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.45}
+  #report ul{padding-left:18px;margin:18px 0 0;font-size:13px;line-height:1.5;color:#3a3a3a}
+  #report .rf{margin-top:22px;font-size:11px;color:#8a8278;display:flex;justify-content:space-between}
+  .foot{color:#7d6f62;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
+  .reset{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;margin-top:8px}
+
+  .split{display:flex;height:54px;border-radius:14px;overflow:hidden;margin:14px 0 4px;background:var(--card2)}
+  .split div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;transition:flex-basis .3s}
+  .c70{background:#4f6a8a}.c20{background:#c45440}.c10{background:#3c965a}
+  .parts{display:grid;gap:10px;margin-top:14px}
+  .part{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:12px;padding:12px 14px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .part .l{flex:1}.part .l div{font-size:12px;color:var(--muted)}
+  .part b{font-size:20px;white-space:nowrap}
+  .warn{border-left:4px solid var(--red)}.ok{border-left:4px solid var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Все ссылки</a>
+  <div class="brand">Смыслограф</div>
+  <h1>Калькулятор 70/20/10</h1>
+  <p class="lead">Правилу почти 100 лет: 70% — на жизнь, 20% — на долги, 10% — себе. Впиши зарплату и посмотри, как её разделить.</p>
+
+  <div class="card">
+    <h2>1. Доход</h2>
+    <p class="hint">Сумма, которая приходит на карту в месяц (после налогов).</p>
+    <div class="row"><label for="inc">Зарплата в месяц</label><div class="money"><input id="inc" inputmode="numeric" placeholder="0"><span>₽</span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Как сейчас</h2>
+    <p class="hint">Не обязательно — но так видно, где ты сейчас.</p>
+    <div class="row"><label for="debt">Платежи по долгам в месяц</label><div class="money"><input id="debt" inputmode="numeric" placeholder="0"><span>₽</span></div></div>
+    <div class="row"><label for="spend">Тратишь на жизнь в месяц</label><div class="money"><input id="spend" inputmode="numeric" placeholder="0"><span>₽</span></div></div>
+  </div>
+
+  <div class="card result">
+    <h2>Твоё правило 70/20/10</h2>
+    <div class="split"><div class="c70" style="flex-basis:70%">70%</div><div class="c20" style="flex-basis:20%">20%</div><div class="c10" style="flex-basis:10%">10%</div></div>
+    <div class="parts">
+      <div class="part"><span class="dot c70"></span><span class="l">На жизнь<div>жильё, еда, дорога, связь, одежда, развлечения</div></span><b id="p70">0 ₽</b></div>
+      <div class="part"><span class="dot c20"></span><span class="l" id="l20">На долги<div>кредиты, кредитки, рассрочки</div></span><b id="p20">0 ₽</b></div>
+      <div class="part"><span class="dot c10"></span><span class="l">Себе<div>в день зарплаты, до всех трат</div></span><b id="p10">0 ₽</b></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div>Себе за год</div><b id="year">0 ₽</b></div>
+      <div class="stat"><div>Себе за 5 лет</div><b id="five">0 ₽</b></div>
+    </div>
+    <div class="verdict" id="vDebt" style="display:none"></div>
+    <div class="verdict" id="vSpend" style="display:none"></div>
+    <div class="verdict" id="verdict">Впиши зарплату — и увидишь разбивку.</div>
+    <button class="pdf" id="pdf" disabled>Скачать результат в PDF</button>
+    <div class="pdfnote" id="pdfnote"></div>
+    <button class="reset" id="reset">Очистить всё</button>
+  </div>
+
+  <div class="card">
+    <h2>Главное — порядок</h2>
+    <ul class="rules">
+      <li><b>1. Сначала 10% — себе.</b> Автоперевод в день зарплаты, пока деньги не разошлись.</li>
+      <li><b>2. Потом 20% — на долги.</b> Нет долгов — эти деньги идут в подушку и инвестиции.</li>
+      <li><b>3. Живёшь на то, что осталось.</b> Не наоборот.</li>
+      <li><b>Не влезаешь в 70%?</b> Сначала посмотри на расходы — резерв обычно там.</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="p" href="https://t.me/smislograf_channel" data-goatcounter-click="pravilo-channel" target="_blank" rel="noopener">Разборы про деньги каждый день — в канале</a>
+    <a class="s" href="podushka.html">Калькулятор подушки безопасности</a>
+    <a class="s" href="https://t.me/finmigo_app_bot?start=pravilo" data-goatcounter-click="pravilo-kopeich" target="_blank" rel="noopener">Копеич — учёт расходов голосом в Telegram</a>
+  </div>
+
+  <p class="foot">Расчёт примерный и носит информационный характер, это не финансовая консультация.<br>Данные никуда не отправляются — они остаются только в твоём браузере.</p>
+</div>
+
+<div id="report" aria-hidden="true"></div>
+<script>
+(function () {
+  var KEY = 'smysl_pravilo_v1';
+  var v = {};
+  try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function num(s) { var n = parseInt(String(s || '').replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }
+  function fmt(n) { return Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽'; }
+  function fmtIn(n) { return n ? n.toLocaleString('ru-RU') : ''; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  ['inc', 'debt', 'spend'].forEach(function (k) {
+    var inp = $(k);
+    if (v[k]) inp.value = fmtIn(v[k]);
+    inp.addEventListener('input', function () { v[k] = num(inp.value); inp.value = fmtIn(v[k]); calc(); });
+  });
+  $('reset').addEventListener('click', function () { v = {}; ['inc', 'debt', 'spend'].forEach(function (k) { $(k).value = ''; }); calc(); });
+
+  function show(id, cls, txt) { var e = $(id); e.className = 'verdict ' + cls; e.textContent = txt; e.style.display = txt ? 'block' : 'none'; }
+
+  function calc() {
+    var inc = v.inc || 0, debt = v.debt || 0, spend = v.spend || 0;
+    var a = inc * 0.7, b = inc * 0.2, c = inc * 0.1;
+    $('p70').textContent = fmt(a); $('p20').textContent = fmt(b); $('p10').textContent = fmt(c);
+    $('year').textContent = fmt(c * 12); $('five').textContent = fmt(c * 60);
+    $('l20').innerHTML = (inc && !debt) ? 'В подушку и инвестиции<div>долгов нет — эти 20% тоже твои</div>' : 'На долги<div>кредиты, кредитки, рассрочки</div>';
+    if (!inc) { show('vDebt', '', ''); show('vSpend', '', ''); $('verdict').textContent = 'Впиши зарплату — и увидишь разбивку.'; $('pdf').disabled = true; save(); return; }
+    if (debt > b) show('vDebt', 'warn', 'Платежи по долгам — ' + Math.round(debt / inc * 100) + '% дохода, это на ' + fmt(debt - b) + ' больше 20%. Сначала закрывай долги — про порядок погашения есть разбор в канале.');
+    else if (debt) show('vDebt', 'ok', 'Платежи по долгам укладываются в 20%. Остаток ' + fmt(b - debt) + ' — досрочно в долг или в подушку.');
+    else show('vDebt', '', '');
+    if (spend > a) show('vSpend', 'warn', 'На жизнь уходит ' + Math.round(spend / inc * 100) + '% дохода — на ' + fmt(spend - a) + ' больше 70%. Пройдись по расходам: резерв обычно там.');
+    else if (spend) show('vSpend', 'ok', 'На жизнь уходит ' + Math.round(spend / inc * 100) + '% — укладываешься в 70%. Отлично.');
+    else show('vSpend', '', '');
+    $('verdict').className = 'verdict';
+    $('verdict').textContent = 'Начни с 10%: настрой автоперевод ' + fmt(c) + ' в день зарплаты. Через год это ' + fmt(c * 12) + '.';
+    $('pdf').disabled = false;
+    save();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  calc();
+
+  function loadScript(src) { return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
+  function buildReport() {
+    var inc = v.inc || 0;
+    var today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    var notes = ['vDebt', 'vSpend', 'verdict'].map(function (id) { var e = $(id); return e.style.display === 'none' || !e.textContent ? '' : '<div class="vd">' + esc(e.textContent) + '</div>'; }).join('');
+    $('report').innerHTML =
+      '<div class="rh"><div class="rb">СМЫСЛОГРАФ · ПРАВИЛО 70/20/10</div><h3>Мой бюджет по правилу 70/20/10</h3><div class="rd">Расчёт от ' + today + '</div></div>' +
+      '<table><tr class="tt"><td>Доход в месяц</td><td class="n">' + fmt(inc) + '</td></tr>' +
+      '<tr><td>70% — на жизнь</td><td class="n">' + esc($('p70').textContent) + '</td></tr>' +
+      '<tr><td>20% — ' + ((v.debt || 0) ? 'на долги' : 'в подушку и инвестиции') + '</td><td class="n">' + esc($('p20').textContent) + '</td></tr>' +
+      '<tr><td>10% — себе</td><td class="n">' + esc($('p10').textContent) + '</td></tr></table>' +
+      '<div class="grid">' +
+      '<div class="box"><div>Сейчас платежи по долгам</div><b>' + fmt(v.debt || 0) + '</b></div>' +
+      '<div class="box"><div>Сейчас тратится на жизнь</div><b>' + fmt(v.spend || 0) + '</b></div>' +
+      '<div class="box hl"><div>Себе за год</div><b>' + esc($('year').textContent) + '</b></div>' +
+      '<div class="box"><div>Себе за 5 лет</div><b>' + esc($('five').textContent) + '</b></div></div>' + notes +
+      '<ul><li><b>1. Сначала 10% — себе</b>, автоперевод в день зарплаты.</li><li><b>2. Потом 20% — на долги</b> (нет долгов — в подушку и инвестиции).</li>' +
+      '<li><b>3. Живёшь на то, что осталось.</b> Не наоборот.</li></ul>' +
+      '<div class="rf"><span>Расчёт примерный, не является финансовой консультацией.</span><span>t.me/smislograf_channel</span></div>';
+  }
+  $('pdf').addEventListener('click', function () {
+    var btn = $('pdf'), note = $('pdfnote');
+    btn.disabled = true; btn.textContent = 'Готовлю PDF…'; note.style.display = 'none';
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'pravilo-pdf', title: 'Скачал PDF 70/20/10', event: true }); } catch (e) {}
+    var base = 'https://cdnjs.cloudflare.com/ajax/libs/';
+    var ready = (window.html2canvas && window.jspdf) ? Promise.resolve() :
+      Promise.all([loadScript(base + 'html2canvas/1.4.1/html2canvas.min.js'), loadScript(base + 'jspdf/2.5.1/jspdf.umd.min.js')]);
+    ready.then(function () { buildReport(); return window.html2canvas($('report'), { scale: 2, backgroundColor: '#ffffff' }); })
+    .then(function (canvas) {
+      var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      var w = 210, h = canvas.height * w / canvas.width;
+      if (h > 297) { w = 297 * canvas.width / canvas.height; h = 297; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, 0, w, h);
+      pdf.save('pravilo-70-20-10.pdf');
+      note.textContent = 'Если файл не скачался — открой страницу в обычном браузере (в Instagram и Telegram: ⋯ → «Открыть в браузере»).';
+      note.style.display = 'block';
+    }).catch(function () { note.textContent = 'Не получилось создать PDF. Открой страницу в обычном браузере и попробуй ещё раз.'; note.style.display = 'block'; })
+    .then(function () { btn.disabled = false; btn.textContent = 'Скачать результат в PDF'; });
+  });
+})();
+</script>
+<script data-goatcounter="https://gobpo2002.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
