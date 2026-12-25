@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Не хватает на платежи: 5 шагов — Смыслограф</title>
+<meta name="description" content="Что делать, если не хватает даже на минимальные платежи по кредитам: чек-лист из 5 шагов.">
+<meta property="og:title" content="Не хватает на платежи: 5 шагов">
+<meta property="og:description" content="Чек-лист: что делать, если не хватает даже на минимальные платежи.">
+<meta name="theme-color" content="#141518">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141518; --card:#1f2126; --card2:#2a2d33; --line:#2c2f35;
+    --text:#f3f1ec; --muted:#a4a7ae; --orange:#f0995a; --orange2:#f5b07c;
+    --green:#4fb27a; --red:#d9604a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgba(240,153,90,.18),transparent 60%),var(--bg);color:var(--text);
+       font-family:"Onest",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:14px}
+  .back:hover{color:var(--orange2)}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+  .brand{font-size:12px;letter-spacing:.3em;color:var(--orange);font-weight:700;text-transform:uppercase}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:15px;line-height:1.45}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row label{flex:1;font-size:14px}
+  .money{position:relative;width:150px}
+  .money input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);
+       font-size:16px;padding:10px 28px 10px 12px;text-align:right;outline:none}
+  .money input:focus{border-color:var(--orange)}
+  .money span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--orange)}
+  .total b{font-size:20px;color:var(--orange2)}
+  .seg{display:flex;gap:8px;margin-top:6px}
+  .seg button{flex:1;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+       font-size:15px;font-weight:700;cursor:pointer}
+  .seg button small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px}
+  .seg button.on{background:var(--orange);border-color:var(--orange);color:#1b1108}
+  .seg button.on small{color:#3a2412}
+  .result{background:linear-gradient(135deg,rgba(240,153,90,.22),rgba(240,153,90,.08)),var(--card);border-color:rgba(240,153,90,.5)}
+  .big{font-size:34px;font-weight:800;color:var(--orange2);margin:4px 0}
+  .bar{height:14px;background:var(--card2);border-radius:10px;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));border-radius:10px;transition:width .4s}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat{background:var(--card2);border-radius:12px;padding:12px}
+  .stat div{color:var(--muted);font-size:12px}
+  .stat b{font-size:18px}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--card2)}
+  .rules li{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.4}
+  .rules b{color:var(--text)}
+  .cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin-top:10px}
+  .cta .p{background:var(--orange);color:#1b1108}
+  .cta .s{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .pdf{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:none;background:var(--orange);color:#1b1108;
+       font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .pdf:disabled{opacity:.45;cursor:default}
+  .pdfnote{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.4;display:none}
+  #report{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1f2a44;font-family:"Onest",Arial,sans-serif;padding:44px 48px}
+  #report .rh{background:#1f2a44;color:#fff;margin:-44px -48px 26px;padding:30px 48px}
+  #report .rb{font-size:12px;letter-spacing:.3em;color:#f0995a;font-weight:700}
+  #report h3{font-size:30px;margin:8px 0 4px}
+  #report .rd{color:#c9d1e3;font-size:14px}
+  #report table{width:100%;border-collapse:collapse;font-size:15px}
+  #report td{padding:9px 4px;border-bottom:1px solid #e6dfd3}
+  #report td.n{text-align:right;font-weight:600;white-space:nowrap}
+  #report .tt td{border-top:2px solid #f0995a;border-bottom:none;font-weight:800;font-size:17px}
+  #report .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  #report .box{background:#f6f1e8;border-radius:12px;padding:14px 16px}
+  #report .box div{font-size:12px;color:#6a635a}
+  #report .box b{font-size:22px}
+  #report .hl{background:#fff1e4;border:2px solid #f0995a}
+  #report .hl b{color:#c8611d;font-size:28px}
+  #report .bar{height:14px;background:#ece5da;border-radius:8px;overflow:hidden;margin:18px 0 4px}
+  #report .bar i{display:block;height:100%;background:linear-gradient(90deg,#f0995a,#3c965a)}
+  #report .vd{margin-top:18px;background:#f6f1e8;border-left:4px solid #f0995a;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.45}
+  #report ul{padding-left:18px;margin:18px 0 0;font-size:13px;line-height:1.5;color:#3a3a3a}
+  #report .rf{margin-top:22px;font-size:11px;color:#8a8278;display:flex;justify-content:space-between}
+  .foot{color:#7d6f62;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
+  .reset{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;margin-top:8px}
+
+  .split{display:flex;height:54px;border-radius:14px;overflow:hidden;margin:14px 0 4px;background:var(--card2)}
+  .split div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;transition:flex-basis .3s}
+  .c70{background:#4f6a8a}.c20{background:#c45440}.c10{background:#3c965a}
+  .parts{display:grid;gap:10px;margin-top:14px}
+  .part{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:12px;padding:12px 14px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .part .l{flex:1}.part .l div{font-size:12px;color:var(--muted)}
+  .part b{font-size:20px;white-space:nowrap}
+  .warn{border-left:4px solid var(--red)}.ok{border-left:4px solid var(--green)}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px;margin-bottom:12px}
+  .step.done{border-color:rgba(79,178,122,.55)}
+  .sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .num{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#1b1108;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .step.done .num{background:var(--green);color:#fff}
+  .sh h2{margin:0;font-size:16px;line-height:1.3}
+  .chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.4}
+  .chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;flex:none;margin:0;cursor:pointer;position:relative}
+  .chk input:checked{background:var(--green);border-color:var(--green)}
+  .chk input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+  .chk input:checked + span{color:var(--muted);text-decoration:line-through}
+  .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;margin-bottom:6px}
+  .prog .t{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .quote{background:var(--card2);border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:8px}
+  .copy{margin-top:10px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;cursor:pointer}
+  .last{border-color:rgba(217,96,74,.5)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Все ссылки</a>
+  <div class="brand">Смыслограф · Долги</div>
+  <h1>Не хватает даже на минимальные платежи? 5 шагов</h1>
+  <p class="lead">Иди по порядку и отмечай, что уже сделал. Отметки сохраняются в твоём браузере — можно вернуться позже.</p>
+  <div class="prog"><div class="t"><span id="ptxt">Сделано 0 из 12</span><span id="pstep"></span></div><div class="bar"><i id="fill"></i></div></div>
+  <div class="step" data-step="1">
+    <div class="sh"><span class="num">1</span><h2>Не бери новый займ, чтобы закрыть старый</h2></div>
+    <label class="chk"><input type="checkbox" data-k="c0"><span>Никаких микрозаймов «перекрыть платёж» — их ставки самые высокие</span></label>
+    <label class="chk"><input type="checkbox" data-k="c1"><span>Не оформляю новую кредитку, чтобы гасить старую</span></label>
+  </div>
+  <div class="step" data-step="2">
+    <div class="sh"><span class="num">2</span><h2>Иди в банк до первой просрочки</h2></div>
+    <label class="chk"><input type="checkbox" data-k="c2"><span>Позвонил или пришёл в банк, пока платежи ещё не пропущены</span></label>
+    <label class="chk"><input type="checkbox" data-k="c3"><span>Попросил реструктуризацию: отсрочку, меньший платёж или более длинный срок</span></label>
+    <label class="chk"><input type="checkbox" data-k="c4"><span>Взял документы о снижении дохода, если они есть</span></label>
+    <div class="quote" id="phrase">«Здравствуйте. У меня снизился доход, и я не смогу вносить платёж в полном объёме. Я хочу договориться до просрочки. Какие варианты реструктуризации или кредитных каникул вы можете предложить по моему кредиту?»</div>
+    <button class="copy" id="copy">Скопировать фразу для банка</button>
+  </div>
+  <div class="step" data-step="3">
+    <div class="sh"><span class="num">3</span><h2>Узнай про кредитные каникулы</h2></div>
+    <label class="chk"><input type="checkbox" data-k="c5"><span>Узнал условия: по закону их дают, например, если доход упал больше чем на 30%</span></label>
+    <label class="chk"><input type="checkbox" data-k="c6"><span>Уточнил в своём банке, подхожу ли я — условия и лимиты меняются</span></label>
+  </div>
+  <div class="step" data-step="4">
+    <div class="sh"><span class="num">4</span><h2>Сначала плати там, где есть залог</h2></div>
+    <label class="chk"><input type="checkbox" data-k="c7"><span>Если на всё не хватает — сначала ипотека и автокредит: можно потерять жильё или машину</span></label>
+    <label class="chk"><input type="checkbox" data-k="c8"><span>По остальным кредитам, где не плачу полностью, сразу договариваюсь с банком</span></label>
+  </div>
+  <div class="step" data-step="5">
+    <div class="sh"><span class="num">5</span><h2>Включи режим выживания на 3 месяца</h2></div>
+    <label class="chk"><input type="checkbox" data-k="c9"><span>Оставил только еду, жильё, дорогу и платежи по долгам</span></label>
+    <label class="chk"><input type="checkbox" data-k="c10"><span>Подписки, доставка, покупки «на радость» — на паузе</span></label>
+    <label class="chk"><input type="checkbox" data-k="c11"><span>Любые лишние деньги и подработка — сразу в долг</span></label>
+  </div>
+
+  <div class="step last">
+    <div class="sh"><span class="num" style="background:#3a2f26;color:#f39a50">!</span><h2>Последняя ступень — банкротство</h2></div>
+    <p class="hint" style="margin:6px 0 4px">Есть и бесплатное — через МФЦ. Но это последний шаг, а не первый: сначала пройди пункты 1–5. Условия банкротства уточняй на дату обращения.</p>
+  </div>
+
+  <button class="pdf" id="pdf">Скачать чек-лист с моими отметками (PDF)</button>
+  <div class="pdfnote" id="pdfnote"></div>
+  <button class="reset" id="reset">Снять все отметки</button>
+
+  <div class="cta" style="margin-top:18px">
+    <a class="p" href="https://t.me/smislograf_channel" data-goatcounter-click="plan-channel" target="_blank" rel="noopener">Разборы про деньги каждый день — в канале</a>
+    <a class="s" href="pravilo.html">Калькулятор 70/20/10</a>
+    <a class="s" href="podushka.html">Калькулятор подушки безопасности</a>
+  </div>
+  <p class="foot">Материал носит информационный характер и не является юридической или финансовой консультацией.<br>Условия кредитных каникул, реструктуризации и банкротства уточняй в своём банке на дату обращения.</p>
+</div>
+
+<div id="report" aria-hidden="true"></div>
+<script>
+(function () {
+  var KEY = 'smysl_plan_v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk input'));
+  boxes.forEach(function (b) { b.checked = !!st[b.dataset.k]; b.addEventListener('change', function () { st[b.dataset.k] = b.checked; upd(); }); });
+  function upd() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    $('ptxt').textContent = 'Сделано ' + done + ' из ' + boxes.length;
+    $('fill').style.width = (done / boxes.length * 100) + '%';
+    var next = '';
+    Array.prototype.slice.call(document.querySelectorAll('.step[data-step]')).forEach(function (s) {
+      var bs = s.querySelectorAll('input'), all = Array.prototype.every.call(bs, function (b) { return b.checked; });
+      s.classList.toggle('done', all);
+      if (!all && !next) next = 'Сейчас: шаг ' + s.dataset.step;
+    });
+    $('pstep').textContent = done === boxes.length ? 'Все шаги пройдены 💪' : next;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  upd();
+  $('reset').addEventListener('click', function () { st = {}; boxes.forEach(function (b) { b.checked = false; }); upd(); });
+  $('copy').addEventListener('click', function () {
+    var t = $('phrase').textContent.replace(/^«|»$/g, '');
+    var done = function () { $('copy').textContent = 'Скопировано ✓'; setTimeout(function () { $('copy').textContent = 'Скопировать фразу для банка'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents($('phrase')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'plan-copy-phrase', title: 'Скопировал фразу', event: true }); } catch (e) {}
+  });
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function loadScript(src) { return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
+  function buildReport() {
+    var today = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    var html = '<div class="rh"><div class="rb">СМЫСЛОГРАФ · ДОЛГИ</div><h3>5 шагов, если не хватает на платежи</h3><div class="rd">Мой прогресс на ' + today + ': ' + esc($('ptxt').textContent.toLowerCase()) + '</div></div><table>';
+    Array.prototype.slice.call(document.querySelectorAll('.step[data-step]')).forEach(function (s) {
+      html += '<tr class="tt"><td colspan="2">' + s.dataset.step + '. ' + esc(s.querySelector('h2').textContent) + '</td></tr>';
+      Array.prototype.slice.call(s.querySelectorAll('.chk')).forEach(function (l) {
+        var on = l.querySelector('input').checked;
+        html += '<tr><td style="width:30px;font-size:18px;color:' + (on ? '#3c965a' : '#b9b0a3') + '">' + (on ? '☑' : '☐') + '</td><td>' + esc(l.textContent.trim()) + '</td></tr>';
+      });
+    });
+    html += '</table><div class="vd"><b>Что сказать в банке:</b> ' + esc($('phrase').textContent) + '</div>' +
+      '<div class="vd">Последняя ступень — банкротство (есть бесплатное, через МФЦ). Сначала пройди шаги 1–5.</div>' +
+      '<div class="rf"><span>Информационный материал, не юридическая и не финансовая консультация.</span><span>t.me/smislograf_channel</span></div>';
+    $('report').innerHTML = html;
+  }
+  $('pdf').addEventListener('click', function () {
+    var btn = $('pdf'), note = $('pdfnote');
+    btn.disabled = true; btn.textContent = 'Готовлю PDF…'; note.style.display = 'none';
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'plan-pdf', title: 'Скачал чек-лист', event: true }); } catch (e) {}
+    var base = 'https://cdnjs.cloudflare.com/ajax/libs/';
+    var ready = (window.html2canvas && window.jspdf) ? Promise.resolve() :
+      Promise.all([loadScript(base + 'html2canvas/1.4.1/html2canvas.min.js'), loadScript(base + 'jspdf/2.5.1/jspdf.umd.min.js')]);
+    ready.then(function () { buildReport(); return window.html2canvas($('report'), { scale: 2, backgroundColor: '#ffffff' }); })
+    .then(function (canvas) {
+      var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+      var w = 210, h = canvas.height * w / canvas.width;
+      if (h > 297) { w = 297 * canvas.width / canvas.height; h = 297; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - w) / 2, 0, w, h);
+      pdf.save('5-shagov-dolgi.pdf');
+      note.textContent = 'Если файл не скачался — открой страницу в обычном браузере (в Instagram и Telegram: ⋯ → «Открыть в браузере»).';
+      note.style.display = 'block';
+    }).catch(function () { note.textContent = 'Не получилось создать PDF. Открой страницу в обычном браузере и попробуй ещё раз.'; note.style.display = 'block'; })
+    .then(function () { btn.disabled = false; btn.textContent = 'Скачать чек-лист с моими отметками (PDF)'; });
+  });
+})();
+</script>
+<script data-goatcounter="https://gobpo2002.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
